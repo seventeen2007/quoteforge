@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Create, calculate, save and print professional quotations locally.">
+<title>QuoteForge — offline quotation builder</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="core.js"></script><script defer src="app.js"></script>
+</head><body>
+<header class="top"><div class="brand"><span class="logo" aria-hidden="true">Q</span><div><strong>QuoteForge</strong><small>Independent quotation workspace</small></div></div><span class="local"><i></i> Offline · no account</span></header>
+<main><section class="intro"><div><span class="eyebrow">DRAFT → QUOTE → PDF</span><h1>Your next offer, ready to send.</h1><p>Build a clear, itemised quotation without uploading client data.</p></div><div class="toolbar"><button id="demo" class="secondary">Load demo</button><button id="reset" class="secondary">New quote</button><button id="import" class="secondary">Import JSON</button><input id="file" type="file" accept=".json,application/json" hidden><button id="export" class="secondary">Export JSON</button><button id="print" class="primary">Print / Save PDF</button></div></section>
+<p id="feedback" role="status" aria-live="polite" class="feedback"></p>
+<div class="workspace">
+<section class="editor" aria-label="Quotation editor">
+<div class="panel"><div class="section-title"><span>01</span><h2>Quote details</h2></div><div class="form-grid">
+<label>Quotation number<input id="number" maxlength="48" placeholder="Q-001" required></label>
+<label>Currency<select id="currency"><option>IDR</option><option>USD</option><option>EUR</option><option>GBP</option><option>SGD</option><option>MYR</option></select></label>
+<label>Issue date<input id="issueDate" type="date" required></label>
+<label>Valid until (optional)<input id="validUntil" type="date"></label>
+</div><p class="hint">Changing currency changes the notation, not the exchange rate. Review your prices.</p></div>
+<div class="panel"><div class="section-title"><span>02</span><h2>Parties</h2></div><div class="form-grid">
+<label>From / seller<input id="seller" maxlength="100" required></label><label>To / buyer<input id="buyer" maxlength="100" required></label>
+<label>Seller details (optional)<textarea id="sellerDetails" rows="3" maxlength="400"></textarea></label><label>Buyer details (optional)<textarea id="buyerDetails" rows="3" maxlength="400"></textarea></label>
+</div></div>
+<div class="panel"><div class="section-title"><span>03</span><h2>Line items</h2><button id="add" class="secondary add">+ Add line</button></div><div id="items"></div><p class="hint">Quantity: up to 3 decimal places. Price: IDR whole units, other currencies 2 decimals. Use a dot as decimal separator.</p></div>
+<div class="panel"><div class="section-title"><span>04</span><h2>Adjustments and terms</h2></div><div class="form-grid"><label>Discount (%)<input id="discount" inputmode="decimal"></label><label>Tax (%)<input id="tax" inputmode="decimal"></label><label class="full">Notes and terms (optional)<textarea id="notes" rows="4" maxlength="1000"></textarea></label></div><p class="hint">Tax is optional and calculated after discount. You choose the rate; QuoteForge does not determine tax compliance.</p></div>
+</section>
+<aside class="preview-wrap" aria-label="Quotation preview"><div class="preview-head"><span>LIVE PREVIEW</span><span id="status" role="status" aria-live="polite"></span></div><div id="preview"><article class="paper" id="paper"></article></div><p class="privacy">No network calls, analytics or autosave. Export your editable JSON before closing. Browser printing may add date/URL headers; disable these in the print dialog.</p></aside>
+</div></main><footer>QuoteForge · v1.0 · Local-first independent portfolio project</footer></body></html>
