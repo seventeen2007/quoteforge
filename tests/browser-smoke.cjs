@@ -1,0 +1,45 @@
+const { chromium }=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const os=require('node:os');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+(async()=>{
+  const temp=await fs.mkdtemp(path.join(os.tmpdir(),'quoteforge-test-'));
+  let browser;
+  try{
+    browser=await chromium.launch({headless:true});
+    const context=await browser.newContext({viewport:{width:390,height:850},acceptDownloads:true});
+    const page=await context.newPage();
+    const errors=[];const outbound=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    page.on('request',r=>{if(/^https?:/.test(r.url()))outbound.push(r.url());});
+    await page.goto(pathToFileURL(path.resolve(__dirname,'../index.html')).href);
+    assert.match(await page.locator('#paper').innerText(),/IDR 617,500/);
+    assert.equal(await page.locator('#print').isEnabled(),true);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,'mobile horizontal overflow');
+    await page.locator('#discount').fill('10');
+    assert.match(await page.locator('#paper').innerText(),/IDR 585,000/);
+    await page.locator('#tax').fill('101');
+    assert.equal(await page.locator('#print').isEnabled(),false);
+    await page.locator('#tax').fill('11');
+    assert.match(await page.locator('#paper').innerText(),/IDR 649,350/);
+    const downloadPromise=page.waitForEvent('download');
+    await page.locator('#export').click();
+    const download=await downloadPromise;
+    const exported=path.join(temp,'exported.json');
+    await download.saveAs(exported);
+    const doc=JSON.parse(await fs.readFile(exported,'utf8'));doc.number='BROWSER-TEST';
+    await fs.writeFile(exported,JSON.stringify(doc));
+    await page.locator('#file').setInputFiles(exported);
+    await page.locator('#paper').getByText('BROWSER-TEST',{exact:true}).waitFor();
+    await page.emulateMedia({media:'print'});
+    assert.equal(await page.locator('.editor').isVisible(),false);
+    assert.equal(await page.locator('#paper').isVisible(),true);
+    const pdf=await page.pdf({format:'A4',preferCSSPageSize:true,printBackground:true});
+    assert.equal(pdf.subarray(0,4).toString(),'%PDF');
+    assert.ok(pdf.length>4000);
+    assert.deepEqual(errors,[]);assert.deepEqual(outbound,[]);
+    console.log('PASS: real Chromium mobile view, edits/validation, JSON export/import, print media/PDF, no network requests or page errors.');
+  }finally{if(browser)await browser.close();await fs.rm(temp,{recursive:true,force:true});}
+})().catch(e=>{console.error(e.message);process.exitCode=1;});
