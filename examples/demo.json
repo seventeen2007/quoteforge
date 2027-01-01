@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "number": "QF-2027-001",
+  "issueDate": "2027-01-01",
+  "validUntil": "2027-01-15",
+  "currency": "IDR",
+  "seller": "Ruang Reka Studio (demo)",
+  "sellerDetails": "Surabaya • hello@example.invalid",
+  "buyer": "Kedai Arunika (demo)",
+  "buyerDetails": "Gresik, Jawa Timur",
+  "discount": "5",
+  "tax": "0",
+  "notes": "Contoh penawaran fiktif. Harga berlaku sampai tanggal yang tertera. Pekerjaan dimulai setelah ruang lingkup disetujui.",
+  "items": [
+    {
+      "description": "Desain katalog produk",
+      "quantity": "1",
+      "unitPrice": "350000"
+    },
+    {
+      "description": "Penyusunan label harga",
+      "quantity": "16",
+      "unitPrice": "12500"
+    },
+    {
+      "description": "Penyuntingan data produk",
+      "quantity": "2.5",
+      "unitPrice": "40000"
+    }
+  ]
+}
