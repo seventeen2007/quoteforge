@@ -1,0 +1,9 @@
+{
+  "name": "quoteforge-local",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline, local-first quotation builder with exact integer money calculations",
+  "license": "MIT",
+  "scripts": {"test":"node --test tests/*.test.cjs","test:browser":"node tests/browser-smoke.cjs"},
+  "engines":{"node":">=18"}
+}
